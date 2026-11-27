@@ -17,7 +17,8 @@ package com.example.vladislav.androidstudy.kotlin.demo
  */
 class CompanionObject private constructor() {
     companion object {
-        private const val SOME_CONSTANT: String = "SomeConstant"
+        const val SOME_CONSTANT: String = "SomeConstant"
+        private const val SOME_CONSTANT2: String = "SomeConstant2"
         fun createName() = SOME_CONSTANT
     }
 }

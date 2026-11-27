@@ -8,7 +8,9 @@ import com.example.vladislav.androidstudy.kotlin.utils.solveExpression
 import java.io.File
 import java.math.BigDecimal
 import java.nio.file.Files
+import java.time.LocalDate
 import javax.inject.Inject
+import kotlin.random.Random
 
 /**
  * Kotlin study basics
@@ -49,7 +51,10 @@ class Basics {
 
     fun singleExpressionFunction2() = "Hello world"    // Single expression function (type can be omitted)
 
-    fun args(name: String = "Vlad", lastName: String = "Yan") {}    // Default values for a parameters
+    fun args(
+        name: String = "Vlad",
+        lastName: String = "Yan"
+    ) {}    // Default values for a parameters
 
     fun argsDemo() {
         args()  // Params will get default values
@@ -59,16 +64,52 @@ class Basics {
         // Params may also have a wrong order, since they are named
     }
 
-    fun singleExpressionFunction3(word: String) = println("Hello $word")    // Single expression function
+    fun singleExpressionFunction3(word: String) =
+        println("Hello $word")    // Single expression function
 
     fun stringLength(row: String) = row.length  // Same to String.stringLength() = this.length
 
     /** https://habr.com/ru/articles/721084/ - find "Какой тип находится на вершине иерархии типов в Kotlin?" */
     private fun anyDemo() {
-        var anyValue: Any? = null
-        val list: List<Int?> = listOf()
-        anyValue = listOf(5, null)
+        val a: Any = 5          // не может быть null
+        val b: Any? = null      // может
+        // val c: Any = null    // ошибка компиляции
+
+        val value: Any = listOf(1, 2, 3)
+
+        // List<Any> - stands for list of any type
+        // List<*> - stands for list of some specific but unknown type
+        if (value is List<*>) {
+            println(value.size)          // smart cast
+        }
+
+        val str = value as? String ?: "not a string"  // безопасное приведение
+
+        val x: Any = 42
+        println(x.toString())     // "42"
+        println(x == 42)          // true
+        println(x.hashCode())
+        // Нельзя вызвать length, size и т.п. без приведения типа.
+
+//        Опасности Any:
+//        Потеря типобезопасности — компилятор не знает, что внутри.
+//        Boxing примитивов — Any хранит Int как java.lang.Integer.
+//        Any ≠ java.lang.Object — в Kotlin Any не содержит wait/notify/getClass.
+//        List<Int?> внутри Any — при приведении нужно помнить про List<*> и nullable-элементы.
     }
+
+    private fun processAny(items: List<Any?>) {
+        items.forEach { item ->
+            when (item) {
+                null -> println("null")
+                is Int -> println("Int: ${item * 2}")
+                is String -> println("String length: ${item.length}")
+                is List<*> -> println("List size: ${item.size}")
+                else -> println("Other: $item")
+            }
+        }
+    }
+    // processAny(listOf(1, "hi", null, listOf(1, 2), 3.0))
 
     private val isEmpty: Boolean get() = "Some string".isEmpty()  // Extension property with custom getter
 
@@ -81,10 +122,11 @@ class Basics {
 
     private var setterWithAnnotation: Any? = null
         @Inject set // Annotate the setter with Inject (also with a default implementation)
+    // For Dagger/Hilt only. Used very seldom.
 
     private var counter = 0 // Note: the initializer assigns the backing field directly
-        set(value) {
-            if (value >= 0) field = value   // Is this "field" is kind of container for counter's value ?
+        set(value) {    // value is new value for counter
+            if (value >= 0) field = value   // This "field" is a container for counter's value.sets
         }
 
     fun equalityDemo() {
@@ -99,14 +141,14 @@ class Basics {
         data class Test(val value1: Int, val value2: String)
 
         val instance1 = Test(1, "1")
-        val instance2 = instance1.copy()
+        val instance2 = instance1.copy()    // Creates new object, but same references. Primitives are separate new values.
         println(instance1 == instance2)     // true
         println(instance1 === instance2)    // false
     }
 
     fun rangesDemo() {
         val range1 = 1..10
-//        val range11 = 10..<20     // Present in Kotlin beginning with version 1.9
+        val range11 = 10..<20     // Present in Kotlin beginning with version 1.9
         val range2 = 'A'..'Z'
         val range3 = 1.1..10.1  // https://stackoverflow.com/questions/44315977/ranges-in-kotlin-using-data-type-double
         val range4 = listOf("Scala", "Java", "Kotlin", "Python", "Ruby")
@@ -123,9 +165,76 @@ class Basics {
         CharRange('1', '9').toList().forEach(System.out::println)    // Prints 1 to 9 each with new row
         println(CharRange('1', '9').toList())    // [1, 2, 3, 4, 5, 6, 7, 8, 9]
         println(('z' downTo 's' step 2).toList())   // [z, x, v, t]
+
+        // until (традиционный, до 1.9)
+        val rUntil = 1 until 10          // 1..9
+        val rUntilOpen = 1..<10          // то же самое, новый синтаксис
+
+        // downTo
+        val rDown = 10 downTo 1          // 10,9,...,1
+        println((10 downTo 1).toList())
+
+        // step
+        val rStep = 1..20 step 5         // 1,6,11,16
+
+        // reversed
+        println((1..10 step 2).reversed().toList())  // [9,7,5,3,1]
+
+        // LongRange, UIntRange, ByteRange и т.д.
+        val lr = 1L..10L
+        val lr2 = 1L..<10L               // новый синтаксис работает и для Long
+
+        val r = 3..17
+        println(r.first)          // 3
+        println(r.last)           // 17
+        println(r.step)           // 1
+        println(r.isEmpty())      // false
+        println((5..5).isEmpty()) // false
+        println((5..4).isEmpty()) // true  (важно!)
+        println(r.count())        // 15
+        println(r.average())      // 10.0
+        println(r.sum())          // 150
+        println(r.min())          // 3 (начиная с Kotlin 1.7)
+        println(r.max())          // 17
+
+        println(5 in 1..10)                   // true
+        println(5 !in 1..10)                  // false
+        println((1..10).contains(5))          // true
+        println((1..10).toList().containsAll(listOf(2,4,6)))  // true
+
+        // Пересечение / объединение через Iterable
+        println((1..5).intersect(3..8))       // [3, 4, 5]
+        println((1..5).union(6..8))           // [1..5, 6..8]
+
+        // IntRange.EMPTY, IntRange.INSTANCE
+        println(IntRange.EMPTY.isEmpty())          // true
+        println(1..10 == IntRange(1,10))      // true (equals)
+
+        // openEndRange (новое API 1.9)
+        println((1..<10)::class)                // class kotlin.ranges.IntRange
+
+        println('a'..'z')                     // a..z
+        println(('a'..'z').random())          // случайный char
+        println(('a'..'z').random(Random(42)))  // Случайная посл-ть, которая будет случайной, но всегда будет одинаковой
+        println(('a'..'z').first())
+        println(('a'..'z').last())
+        println('D' in 'A'..'Z')              // true
+        println('a'.rangeTo('z'))
+
+        // Фильтрация символов по чётности кода
+        println(('a'..'z').filter { it.code % 2 == 0 }.toList()) // [b, d, f, ...]
+
+        val start = LocalDate.of(2024, 1, 1)
+        val end = LocalDate.of(2024, 1, 10)
+        // Вариант через generateSequence
+        val days = generateSequence(start) { it.plusDays(1) }
+            .takeWhile { it <= end }
+            .toList()
+        println(days.size)  // 10
     }
 
     fun javaRelatedDemo() {
+//        (Kotlin reflection is not available) - one needs to use some kotlin-reflect library
         println("variable::class = " + knownType::class)    // float (Kotlin reflection is not available)
         println("variable::class.java = " + knownType::class.java)  // float
 //        println("variable::javaClass = " + mVariable::javaClass)  // CompilationException: Back-end (JVM) Internal error: wrong bytecode generated
@@ -150,7 +259,6 @@ class Basics {
             } catch (e: ArithmeticException) {
                 throw IllegalStateException(e)
             }
-
             // Working with result
         }
     }
@@ -218,18 +326,10 @@ class Basics {
             println("File ${context.filesDir.path}/file.txt has been deleted")
         }
 
-        // Consuming a nullable Boolean
-        val b: Boolean? = false
-        if (b == true) {
-            println(b)
-        } else {
-            // `b` is false or null
-        }
-
         // Swapping two variables
         var a = 1
         var b2 = 2
-        a = b2.also { b2 = a }
+        a = b2.also { b2 = a } // Not idiomatic way, better use ordinary approach
         println("a = $a, b2 = $b2")     // a = 2, b2 = 1
 
         fun calcTaxes(): BigDecimal = TODO("Waiting for feedback from accounting")
@@ -245,10 +345,8 @@ class Basics {
         }
 
         val n = 10
-        for (i in 0..n - 1) { /*...*/
-        }  // bad
-        for (i in 0 until n) { /*...*/
-        }  // good
+        for (i in 0..n - 1) { /*...*/ }  // bad
+        for (i in 0 until n) { /*...*/ }  // good
     }
 
     fun varArgsDemo(vararg args: Any) {
@@ -353,7 +451,7 @@ class Basics {
         const val CONST = ""  // The val keyword is also used for read-only properties.
 
         // But the main difference between the const and val is that the val properties
-        // can be initialised at the runtime also.
+        // can be initialized at the runtime also.
         // IMHO - Not sure if this is true !
         internal const val CONST2 = "internal"    // internal - visibility modifier saying that this property
         // is visible only in its module
