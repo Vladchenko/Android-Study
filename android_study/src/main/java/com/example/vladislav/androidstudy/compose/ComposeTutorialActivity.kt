@@ -18,7 +18,6 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,7 +57,6 @@ class ComposeTutorialActivity : ComponentActivity() {
             var currentScreen by remember { mutableStateOf("main") }
 
             MaterialTheme(
-                colorScheme = darkColorScheme(),
                 typography = Typography(
                     titleLarge = TextStyle(
                         fontWeight = FontWeight.Bold,
