@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.vladislav.androidstudy.compose.tracks.Tracks
 
 /**
  * Android Jetpack Compose demo. The very Basics.
@@ -26,7 +27,7 @@ class ComposeDemoActivity : ComponentActivity() {
     }
 
     @OptIn(ExperimentalMaterialApi::class)
-    @Preview
+    @Preview(showSystemUi = false)
     @Composable
     fun PreviewComposable() {
 //        TextDemo()
@@ -35,7 +36,7 @@ class ComposeDemoActivity : ComponentActivity() {
 //        BoxCenteredSample()
 //        CardsPreview()
 //        CardWithExpandableSubtitleItem()
-        CardWithExpandableSubtitleItem2()
+//        CardWithExpandableSubtitleItem2()
 //        CounterDemo1()
 //        CounterDemo2()
 //        CounterDemo3()
@@ -67,5 +68,10 @@ class ComposeDemoActivity : ComponentActivity() {
 //                Text("Hello World")
 //            }
 //        }
+        Tracks(
+            tracks = listOf("Track #1", "Track #2", "Track #3", "Track #4", "Track #5", "Track #6",
+                "Track #7", "Track #8", "Track #9", "Track #10", "Track #11", "Track #12",
+                "Track #13", "Track #14", "Track #15", "Track #16", "Track #17")
+        )
     }
 }

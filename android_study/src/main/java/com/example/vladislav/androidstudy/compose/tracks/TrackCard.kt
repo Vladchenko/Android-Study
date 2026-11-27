@@ -102,7 +102,6 @@ fun TrackCard(
                         .size(ICON_BUTTON_SIZE_DP)
                         .background(color = MaterialTheme.colorScheme.surfaceVariant),
                     onClick = {},
-                    shape = CircleShape
                 ) {
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
@@ -117,7 +116,6 @@ fun TrackCard(
                         .size(ICON_BUTTON_SIZE_DP)
                         .background(color = MaterialTheme.colorScheme.surfaceVariant),
                     onClick = {},
-                    shape = CircleShape
                 ) {
                     Icon(
                         imageVector = Icons.Default.Share,
@@ -139,7 +137,6 @@ fun TrackCard(
                             onClick = {}    //TODO Remove
                         ),
                     onClick = onLikeClick,
-                    shape = CircleShape
                 ) {
                     Icon(
                         imageVector = Icons.Default.Star,
