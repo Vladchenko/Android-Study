@@ -20,7 +20,7 @@ class BasicLayoutsCodelabActivity : ComponentActivity() {
         setContent {
             AndroidStudyTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
+                    BasicLayoutsCodelab(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -31,7 +31,7 @@ class BasicLayoutsCodelabActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun BasicLayoutsCodelab(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Hello $name!",
         modifier = modifier
@@ -40,8 +40,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun BasicLayoutsCodelabPreview() {
     AndroidStudyTheme {
-        Greeting("Android")
+        BasicLayoutsCodelab("Android")
     }
 }
