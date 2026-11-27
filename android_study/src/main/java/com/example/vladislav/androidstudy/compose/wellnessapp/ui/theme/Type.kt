@@ -6,8 +6,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
+// Material typography definitions for the app.
+// Currently, only the base bodyLarge style is defined.
 val Typography = Typography(
+    /**
+     * Primary body text style.
+     *
+     * Font: [FontFamily.Default]
+     * Size: 16.sp
+     * Line height: 24.sp
+     * Letter spacing: 0.5.sp
+     */
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,

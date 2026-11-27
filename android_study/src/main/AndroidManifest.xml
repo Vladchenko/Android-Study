@@ -48,6 +48,12 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".compose.wellnessapp.WellnessAppActivity"
+            android:exported="true"
+            android:label="@string/title_activity_wellness_app"
+            android:theme="@style/AppTheme">
+        </activity>
+        <activity
             android:name=".kotlin.study.mvp.presentation.CurrenciesRatesActivity"
             android:exported="true">
         </activity>
